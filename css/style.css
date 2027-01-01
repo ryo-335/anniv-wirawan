@@ -1,0 +1,1093 @@
+@font-face {
+    font-family: "Pixelated MS Sans Serif";
+    src: url("https://unpkg.com/98.css@0.1.21/dist/ms_sans_serif.woff2") format("woff2");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Pixelated MS Sans Serif";
+    src: url("https://unpkg.com/98.css@0.1.21/dist/ms_sans_serif_bold.woff2") format("woff2");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "Bebas Neue";
+    src: url("../font/bebas.woff2") format("woff2");
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+    font-family: "Pixelated MS Sans Serif", Tahoma, sans-serif;
+    font-size: 11px;
+    -webkit-font-smoothing: none;
+}
+
+#desktop {
+    position: fixed;
+    inset: 0 0 28px 0;
+    overflow: hidden;
+    background: #5aa9e6;
+}
+
+.lapis {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    pointer-events: none;
+}
+
+#countdown {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: #fff;
+}
+
+#countdown h1 {
+    font-size: clamp(15px, 2.2vw, 28px);
+    color: #fff;
+    text-shadow: 0 1px 6px #0a3d6b;
+}
+
+#countdown small {
+    display: block;
+    letter-spacing: 2px;
+    font-size: clamp(9px, 1.1vw, 14px);
+    text-shadow: 0 1px 4px #0a3d6b;
+    margin-bottom: 6px;
+}
+
+.countdown-glass {
+    font-family: "Bebas Neue", "Oswald", sans-serif;
+    font-size: clamp(3rem, 12vw, 9rem);
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.35);
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+    text-shadow:
+        0 2px 10px rgba(255, 255, 255, 0.35),
+        0 12px 28px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(6px);
+}
+
+#angka {
+    display: inline-block;
+    line-height: .9;
+    white-space: nowrap;
+}
+
+#ikon {
+    position: absolute;
+    top: 12px;
+    left: 8px;
+    bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-content: flex-start;
+}
+
+.ikon {
+    width: 84px;
+    background: none;
+    border: 1px solid transparent;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    text-shadow: 1px 1px 2px #000;
+    padding: 4px;
+}
+
+.ikon .gbr {
+    display: block;
+    height: 46px;
+    font-size: 38px;
+    line-height: 46px;
+}
+
+.ikon img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+.ikon:hover,
+.ikon:focus-visible {
+    background: #316ac555;
+    border-color: #ffffff88;
+}
+
+.jendela {
+    position: absolute;
+    width: min(620px, 92vw);
+    height: min(440px, 75%);
+    display: flex;
+    flex-direction: column;
+    background: #c0c0c0;
+    padding: 3px;
+    border: 2px solid;
+    border-color: #fff #404040 #404040 #fff;
+    box-shadow:
+        inset -1px -1px 0 #808080,
+        inset 1px 1px 0 #dfdfdf,
+        1px 1px 0 #000;
+    font: 11px "Pixelated MS Sans Serif", Tahoma, Arial, sans-serif;
+    color: #000;
+}
+
+.jendela.besar {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.jendela.sambutan {
+    width: min(360px, calc(100% - 16px));
+    height: auto;
+}
+
+.sambutan .isi {
+    background: #c0c0c0;
+}
+
+.pesan {
+    text-align: left;
+    padding: 10px 6px;
+    line-height: 1.6;
+}
+
+.pesan h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.pesan h3 {
+    font-size: 16px;
+    margin: 10px 0 4px;
+}
+
+.status {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+}
+
+.pasir {
+    display: inline-block;
+    font-size: 14px;
+    animation: putar 2s ease-in-out infinite;
+}
+
+@keyframes putar {
+    0%, 35% {
+        transform: rotate(0);
+    }
+
+    65%, 100% {
+        transform: rotate(180deg);
+    }
+}
+
+.judul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 3px 2px 4px;
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #fff;
+    font-weight: bold;
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+}
+
+.jendela.inactive .judul {
+    background: linear-gradient(90deg, #808080, #b5b5b5);
+    color: #dfdfdf;
+}
+
+.kontrol {
+    display: flex;
+    gap: 2px;
+}
+
+.kontrol button {
+    width: 16px;
+    height: 14px;
+    padding: 0;
+    background: #c0c0c0;
+    color: #000;
+    border: 1px solid;
+    border-color: #fff #404040 #404040 #fff;
+    box-shadow: inset -1px -1px 0 #808080;
+    font-size: 9px;
+    font-weight: bold;
+    line-height: 11px;
+    cursor: pointer;
+}
+
+.menu {
+    display: flex;
+    gap: 10px;
+    padding: 2px 4px;
+}
+
+.menu span::first-letter {
+    text-decoration: underline;
+}
+
+.isi {
+    flex: 1;
+    overflow: auto;
+    background: #fff;
+    padding: 8px;
+    border: 2px solid;
+    border-color: #808080 #fff #fff #808080;
+    box-shadow: inset 1px 1px 0 #404040;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+}
+
+.foto {
+    border: 1px solid #ccc;
+    background: #fff;
+    padding: 4px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.foto img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.foto:hover {
+    border-color: #316ac5;
+    background: #e5efff;
+}
+
+.lihat {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    outline: none;
+}
+
+.alat {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.alat span {
+    margin-left: auto;
+}
+
+.alat button {
+    font: inherit;
+    padding: 3px 10px;
+    background: #c0c0c0;
+    color: #000;
+    border: 2px solid;
+    border-color: #fff #404040 #404040 #fff;
+    box-shadow: inset -1px -1px 0 #808080;
+    cursor: pointer;
+}
+
+.alat button:active {
+    border-color: #404040 #fff #fff #404040;
+    box-shadow: none;
+}
+
+.bingkai {
+    flex: 1;
+    min-height: 0;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bingkai img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+#taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 3px;
+    background: #c0c0c0;
+    border-top: 2px solid #fff;
+    font: 11px "Pixelated MS Sans Serif", Tahoma, Arial, sans-serif;
+    color: #000;
+}
+
+#mulai,
+#tugas button {
+    height: 22px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #c0c0c0;
+    color: #000;
+    border: 2px solid;
+    border-color: #fff #404040 #404040 #fff;
+    box-shadow: inset -1px -1px 0 #808080;
+    font: inherit;
+    cursor: pointer;
+}
+
+#mulai {
+    padding: 0 8px 0 5px;
+    font-weight: bold;
+}
+
+#mulai:active,
+#tugas button.aktif,
+.kontrol button:active {
+    border-color: #404040 #fff #fff #404040;
+    box-shadow: none;
+}
+
+.logo {
+    width: 12px;
+    height: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+}
+
+.logo i:nth-child(1) {
+    background: #f25022;
+}
+
+.logo i:nth-child(2) {
+    background: #7fba00;
+}
+
+.logo i:nth-child(3) {
+    background: #00a4ef;
+}
+
+.logo i:nth-child(4) {
+    background: #ffb900;
+}
+
+.pemisah {
+    width: 2px;
+    height: 18px;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #fff;
+    margin: 0 2px;
+}
+
+#tugas {
+    flex: 1;
+    display: flex;
+    gap: 4px;
+    overflow: hidden;
+}
+
+#tugas button {
+    flex: 1;
+    max-width: 150px;
+    padding: 0 6px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+#jam {
+    height: 22px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    white-space: nowrap;
+    border: 1px solid;
+    border-color: #808080 #fff #fff #808080;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .jendela.xp.daftar {
+        left: calc(50% - 110px) !important;
+        top: 8px !important;
+        width: 221px;
+        height: auto;
+    }
+
+    .jendela {
+        left: 4px !important;
+        top: 4px !important;
+        width: calc(100% - 8px);
+        height: calc(100% - 8px);
+    }
+
+    .jendela.sambutan {
+        left: 8px !important;
+        top: auto !important;
+        bottom: 8px;
+        width: calc(100% - 16px);
+        height: auto;
+    }
+
+    .jendela.sambutan.besar {
+        left: 0 !important;
+        top: 0 !important;
+        bottom: 0;
+    }
+}
+
+/* ===== Windows XP Messenger ===== */
+
+.xp-messenger {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #ece9d8;
+    font-size: 11px;
+}
+
+.xp-subheader {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: #f3f1e5;
+    border-bottom: 1px solid #c5c2b2;
+    color: #333;
+}
+
+.xp-to-icon {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #555, #111);
+    flex-shrink: 0;
+}
+
+.xp-chat-area {
+    flex: 1;
+    min-height: 0;
+    background: #fff;
+    padding: 14px 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-left: 1px solid #919b9c;
+    border-right: 1px solid #919b9c;
+}
+
+.xp-msg {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.xp-msg.outgoing {
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+
+.xp-avatar {
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    border: 1px solid #a0a0a0;
+    border-radius: 2px;
+    flex-shrink: 0;
+    background: #ddd;
+}
+
+.xp-msg-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    max-width: 72%;
+}
+
+.outgoing .xp-msg-content {
+    align-items: flex-end;
+}
+
+.xp-bubble {
+    padding: 7px 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.incoming .xp-bubble {
+    background: #e9f2fc;
+    color: #1f2937;
+    border: 1px solid #d4e4f7;
+}
+
+.outgoing .xp-bubble {
+    background: linear-gradient(180deg, #1b72e8, #0d58c8);
+    color: #fff;
+}
+
+.xp-chat-img {
+    max-width: min(210px, 100%);
+    border: 1px solid #ccc;
+    display: block;
+}
+
+.xp-time {
+    font-size: 9.5px;
+    color: #888;
+}
+
+.xp-input-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    border-top: 1px solid #c5c2b2;
+}
+
+.xp-input {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 8px;
+    font: inherit;
+    border: 1px solid #7f9db9;
+    background: #fff;
+    outline: none;
+}
+
+.xp-attach-btn {
+    width: 26px;
+    height: 24px;
+    background: #f5f4ee;
+    border: 1px solid #aca899;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    display: grid;
+    place-items: center;
+}
+
+.xp-send-btn {
+    padding: 4px 18px;
+    font: inherit;
+    background: linear-gradient(180deg, #fff, #e3e2da);
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    cursor: pointer;
+    color: #000;
+}
+
+.xp-send-btn:hover {
+    background: linear-gradient(180deg, #fff, #d4e6fc);
+}
+
+/* Daftar kontak sebelum masuk chat */
+
+.jendela.xp.daftar {
+    width: 221px;
+    height: auto;
+}
+
+.xp-contacts {
+    display: flex;
+    flex-direction: column;
+    background: #ece9d8;
+    font-size: 11px;
+}
+
+.xp-search-wrap {
+    padding: 6px;
+    background: #d8e4f8;
+    border-bottom: 1px solid #a0b4d6;
+}
+
+.xp-search {
+    width: 100%;
+    padding: 4px 6px;
+    font: inherit;
+    border: 1px solid #7f9db9;
+    background: #fff;
+    outline: none;
+}
+
+.xp-contact-list {
+    background: #fff;
+    height: 250px;
+    overflow-y: auto;
+    border-bottom: 1px solid #919b9c;
+}
+
+.xp-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 7px 8px;
+    border: 0;
+    border-bottom: 1px solid #e6e6e6;
+    background: none;
+    font: inherit;
+    text-align: left;
+    color: #000;
+    cursor: pointer;
+}
+
+.xp-contact-item:hover,
+.xp-contact-item:focus-visible {
+    background: #f0f6ff;
+}
+
+.xp-contact-item[hidden] {
+    display: none;
+}
+
+.xp-contacts .xp-avatar {
+    width: 34px;
+    height: 34px;
+}
+
+.xp-contact-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.xp-contact-name,
+.xp-contact-preview,
+.xp-profile-handle {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.xp-contact-name,
+.xp-profile-name {
+    font-weight: bold;
+    color: #111;
+}
+
+.xp-contact-preview {
+    font-size: 10px;
+    color: #666;
+    margin-top: 2px;
+}
+
+.xp-unread-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d9261c;
+    flex-shrink: 0;
+}
+
+.xp-profile-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: linear-gradient(180deg, #f5f4ee, #e4e1d4);
+}
+
+.xp-contacts .xp-profile-bar .xp-avatar {
+    width: 46px;
+    height: 46px;
+}
+
+.xp-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.xp-profile-handle {
+    font-size: 10px;
+    color: #444;
+}
+
+.xp-logout-btn {
+    margin-top: 4px;
+    padding: 2px 14px;
+    width: fit-content;
+    font: inherit;
+    background: linear-gradient(180deg, #fff, #e3e2da);
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    cursor: pointer;
+    color: #000;
+}
+
+/* Window chat: isi mengikuti gaya window lainnya */
+
+.jendela.xp .isi {
+    padding: 0;
+    overflow: hidden;
+    background: #c0c0c0;
+}
+
+.xp-messenger,
+.xp-contacts {
+    background: #c0c0c0;
+    font-family: "Pixelated MS Sans Serif", Tahoma, sans-serif;
+}
+
+.xp-subheader,
+.xp-search-wrap,
+.xp-profile-bar {
+    background: #c0c0c0;
+    border-color: #808080;
+}
+
+.xp-chat-area {
+    border: 0;
+    border-bottom: 2px solid #808080;
+}
+
+.xp-send-btn,
+.xp-attach-btn,
+.xp-logout-btn,
+.xp-send-btn:hover {
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #fff #404040 #404040 #fff;
+    border-radius: 0;
+    box-shadow: inset -1px -1px 0 #808080;
+}
+
+.xp-send-btn:active,
+.xp-attach-btn:active,
+.xp-logout-btn:active {
+    border-color: #404040 #fff #fff #404040;
+    box-shadow: none;
+}
+
+.xp-input,
+.xp-search {
+    border: 2px solid;
+    border-color: #808080 #fff #fff #808080;
+    box-shadow: inset 1px 1px 0 #404040;
+}
+
+/* ===== PESTA ANNIVERSARY ===== */
+
+#langitPesta {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#confettiDepan {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 8500;
+}
+
+#ikon {
+    z-index: 6;
+    pointer-events: none;
+}
+
+#ikon .ikon {
+    pointer-events: auto;
+}
+
+body.ucapan #countdown h1,
+body.ucapan #countdown small {
+    display: none;
+}
+
+body.ucapan #angka {
+    display: block;
+    white-space: normal;
+    font-size: clamp(2.6rem, 7vw, 7rem);
+    line-height: 1;
+    color: #fff;
+    max-width: 14em;
+    margin: 0 auto;
+    padding: 0 12px;
+    text-shadow: 0 3px 14px #0a3d6baa;
+}
+
+.kue {
+    position: absolute;
+    left: 50%;
+    bottom: 12%;
+    transform: translateX(-50%);
+    z-index: 4;
+    width: 200px;
+    text-align: center;
+}
+
+.kue svg {
+    display: block;
+    width: 200px;
+    shape-rendering: crispEdges;
+}
+
+.lilin-baris {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: -4px;
+}
+
+.lilin {
+    width: 28px;
+    height: 62px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.lilin i {
+    width: 12px;
+    height: 18px;
+    background: #ffb300;
+    border-radius: 50% 50% 45% 45%;
+    box-shadow: 0 0 14px 5px #ffdd55aa;
+    animation: api .35s infinite alternate;
+}
+
+.lilin b {
+    width: 10px;
+    height: 34px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff 0 5px,
+        #e8508a 5px 10px
+    );
+}
+
+.lilin.padam i {
+    visibility: hidden;
+}
+
+@keyframes api {
+    to {
+        transform: scale(.85, 1.15);
+    }
+}
+
+.kue p {
+    color: #000;
+    background: #ffffe1;
+    border: 1px solid #000;
+    padding: 4px;
+    margin-top: 6px;
+}
+
+.balon {
+    position: absolute;
+    bottom: -90px;
+    width: 46px;
+    height: 58px;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 5;
+    animation: naik linear infinite;
+}
+
+.balon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 1px;
+    height: 28px;
+    background: #fff;
+}
+
+@keyframes naik {
+    to {
+        transform: translateY(-115vh);
+    }
+}
+
+.kenang {
+    position: absolute;
+    z-index: 8000;
+    max-width: 220px;
+    background: #ffffe1;
+    color: #000;
+    border: 1px solid #000;
+    padding: 8px;
+    box-shadow: 2px 2px 0 #0005;
+    transform: translate(-50%, -100%);
+}
+
+.pasang {
+    padding: 16px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.bar {
+    height: 18px;
+    margin: 10px 0;
+    border: 2px solid;
+    border-color: #808080 #fff #fff #808080;
+    background: #fff;
+    padding: 1px;
+}
+
+.bar div {
+    height: 100%;
+    width: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        #000080 0 9px,
+        #fff 9px 11px
+    );
+}
+
+#saver {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    background: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+#saver img {
+    max-width: 92vw;
+    max-height: 80vh;
+    animation: muncul 1s;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: scale(.94);
+    }
+}
+
+.bingkai video {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.ketik {
+    color: #666;
+    font-style: italic;
+}
+
+.kue .foto-kue {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 240px;
+    object-fit: contain;
+    cursor: pointer;
+    filter: drop-shadow(0 4px 6px #0007);
+}
+
+.balon.berfoto {
+    width: 64px;
+    height: 80px;
+    border: 3px solid #fff;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+.balon.utuh {
+    border: 0;
+    border-radius: 0;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+}
+
+.balon.utuh::after {
+    display: none;
+}
+
+.kenang img {
+    display: block;
+    width: 100%;
+    max-height: 160px;
+    object-fit: cover;
+    margin-bottom: 6px;
+}
+
+@media (max-width: 600px) {
+    body.ucapan #angka {
+        padding: 0 8px 0 96px;
+        font-size: 2.8rem;
+    }
+
+    #ikon {
+        gap: 4px;
+    }
+}
+
+/* Penanda sistem pada transkrip Messenger */
+
+.xp-system-event {
+    align-self: center;
+    max-width: 90%;
+    margin: 2px auto;
+    padding: 5px 9px;
+    background: #f1f1f1;
+    border: 1px solid #dedede;
+    color: #666;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.xp-system-event[data-waktu]::after {
+    content: " · " attr(data-waktu);
+    color: #999;
+    white-space: nowrap;
+}
